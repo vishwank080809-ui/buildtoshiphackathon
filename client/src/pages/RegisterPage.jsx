@@ -32,7 +32,11 @@ export function RegisterPage() {
       navigate("/scan");
     } catch (err) {
       console.error(err);
-      setErrorMsg(err.response?.data?.error || "Registration failed. Please try again.");
+      if (!err.response) {
+        setErrorMsg("Unable to connect to backend server. Please verify the backend is running on port 5000.");
+      } else {
+        setErrorMsg(err.response?.data?.error || "Registration failed. Please try again.");
+      }
     } finally {
       setLoading(false);
     }
